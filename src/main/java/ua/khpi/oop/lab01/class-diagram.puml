@@ -1,0 +1,35 @@
+@startuml
+class Main {
+    + main(args: String[]): void
+}
+
+class RepairOrder {
+    - orderId: String
+    - deviceName: String
+    - isFixed: boolean
+    - customer: Customer
+    + RepairOrder(String, String, Customer)
+    + RepairOrder(String, String, boolean, Customer)
+    + assignTechnician(Technician): void
+    + toString(): String
+    + equals(Object): boolean
+    + hashCode(): int
+}
+
+class Customer {
+    - customerId: String
+    - fullName: String
+    + Customer(String, String)
+    + toString(): String
+}
+
+class Technician {
+    - techId: String
+    - name: String
+    + Technician(String, String)
+}
+
+Main --> RepairOrder : використовує
+RepairOrder --> Customer : належить
+RepairOrder --> Technician : виконує
+@enduml
