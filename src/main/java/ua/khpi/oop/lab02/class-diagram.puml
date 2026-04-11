@@ -1,0 +1,30 @@
+@startuml
+
+class RepairOrder {
+    - orderId: String
+    - deviceName: String
+    - isFixed: boolean
+    + assignTechnician(Technician): void
+    + completeRepair(): void
+}
+
+class Customer {
+    - id: String
+    - fullName: String
+    - orders: List<RepairOrder>
+    + addOrder(RepairOrder): void
+    + getOrders(): List<RepairOrder>
+}
+
+class Technician {
+    - techId: String
+    - name: String
+    + Technician(String, String)
+}
+
+' Зв'язки
+Customer "1" o-- "0..*" RepairOrder : агрегація
+RepairOrder --> Technician : асоціація
+RepairOrder --> Customer : асоціація
+
+@enduml
