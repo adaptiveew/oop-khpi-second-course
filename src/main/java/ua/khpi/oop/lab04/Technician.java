@@ -1,4 +1,4 @@
-package ua.khpi.oop.lab03;
+package ua.khpi.oop.lab04;
 
 /**
  * Клас, що представляє майстра (техніка) сервісного центру.

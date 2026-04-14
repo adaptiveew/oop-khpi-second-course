@@ -1,10 +1,10 @@
-package ua.khpi.oop.lab03;
+package ua.khpi.oop.lab04;
 
 import java.util.Objects;
 
 /**
  * Клас представляє заявку на ремонт техніки.
- * Це центральний клас моделі, що пов'язує пристрій, клієнта та майстра.
+ * Лабораторна робота №4: додано валідацію вхідних даних.
  * @author Кочетков Максим
  */
 public class RepairOrder {
@@ -23,8 +23,20 @@ public class RepairOrder {
 
     /**
      * Повний конструктор.
+     * Додано перевірку на null
      */
     public RepairOrder(String orderId, String deviceName, boolean isFixed, Customer customer) {
+        // Валідація
+        if (orderId == null || orderId.isBlank()) {
+            throw new IllegalArgumentException("ID замовлення не може бути порожнім");
+        }
+        if (deviceName == null || deviceName.isBlank()) {
+            throw new IllegalArgumentException("Назва пристрою не може бути порожньою");
+        }
+        if (customer == null) {
+            throw new NullPointerException("Об'єкт клієнта не може бути null");
+        }
+
         this.orderId = orderId;
         this.deviceName = deviceName;
         this.isFixed = isFixed;
@@ -44,6 +56,11 @@ public class RepairOrder {
      */
     public void completeRepair() {
         this.isFixed = true;
+    }
+
+    // Геттер для тестів
+    public boolean isFixed() {
+        return isFixed;
     }
 
     @Override

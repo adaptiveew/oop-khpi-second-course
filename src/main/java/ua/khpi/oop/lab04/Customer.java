@@ -1,12 +1,11 @@
-package ua.khpi.oop.lab03;
+package ua.khpi.oop.lab04;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Клас, що представляє клієнта сервісного центру.
- * У Лабораторній роботі №2 реалізовано зв'язок Агрегації (1:N):
- * один клієнт може мати список замовлень на ремонт.
+ * Один клієнт може мати список замовлень на ремонт.
  * * @author Кочетков Максим
  */
 public class Customer {
