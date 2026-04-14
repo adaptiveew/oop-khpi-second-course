@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="ServiceCenterSuite">
+    <test name="Lab04Tests">
+        <classes>
+            <class name="ua.khpi.oop.lab04.RepairServiceTest"/>
+        </classes>
+    </test>
+</suite>
