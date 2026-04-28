@@ -1,0 +1,33 @@
+@startuml
+skinparam classAttributeIconSize 0
+title Лабораторна робота №5 - Ієрархія класів (Варіант 6)
+
+class Device {
+    - String brand
+    - double rentalPrice
+    + Device(String brand, double price)
+    + displayInfo(): void
+}
+
+class PortableDevice {
+    - int batteryCapacity
+    + PortableDevice(String brand, double price, int battery)
+    + displayInfo(): void
+}
+
+class Camera {
+    - double resolution
+    + Camera(String brand, double price, int battery, double res)
+    + displayInfo(): void
+}
+
+class ActionCamera << (F,#FF7700) final >> {
+    - int framesPerSecond
+    + ActionCamera(String brand, double price, int battery, double res, int fps)
+    + displayInfo(): void
+}
+
+Device <|-- PortableDevice
+PortableDevice <|-- Camera
+Camera <|-- ActionCamera
+@enduml
