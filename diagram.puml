@@ -1,0 +1,41 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam shadowing false
+
+package "ua.khpi.oop.lab06.model" {
+    abstract class Order {
+        # String orderId
+        # double baseAmount
+        # LocalDateTime createdAt
+        --
+        # Order(id, amount)
+        + getSummary() String
+        {abstract} + calculateFinalPrice() double
+    }
+
+    class StandardOrder {
+        + calculateFinalPrice() double
+    }
+
+    class ExpressOrder {
+        + calculateFinalPrice() double
+    }
+
+    class GiftOrder {
+        + calculateFinalPrice() double
+    }
+}
+
+package "ua.khpi.oop.lab06.demo" {
+    class Main {
+        + {static} main(args: String[])
+    }
+}
+
+' Зв'язки
+Order <|-- StandardOrder
+Order <|-- ExpressOrder
+Order <|-- GiftOrder
+Main ..> Order : обробляє масив
+@enduml
